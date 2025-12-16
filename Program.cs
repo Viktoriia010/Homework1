@@ -28,22 +28,55 @@
             //    Console.WriteLine($"Number: {num}");
             //}
 
-            Console.Write("Enter first number: ");
-            int num1 = int.Parse(Console.ReadLine());
+            //Console.Write("Enter first number: ");
+            //int num1 = int.Parse(Console.ReadLine());
 
-            Console.Write("Enter second number: ");
-            int num2 = int.Parse(Console.ReadLine());
+            //Console.Write("Enter second number: ");
+            //int num2 = int.Parse(Console.ReadLine());
 
-            int start = num1 < num2 ? num1 : num2;
-            int end = num1 > num2 ? num1 : num2;
+            //int start = num1 < num2 ? num1 : num2;
+            //int end = num1 > num2 ? num1 : num2;
 
-            for (int i = start; i < end; i++)
+            //for (int i = start; i < end; i++)
+            //{
+            //    if (i % 2 == 0)
+            //    {
+            //        Console.WriteLine(i);
+            //    }
+            //}
+
+            Console.Write("Enter number: ");
+            int number = int.Parse(Console.ReadLine());
+
+            if (number < 0)
             {
-                if (i % 2 == 0)
-                {
-                    Console.WriteLine(i);
-                }
+                Console.WriteLine("Error");
+                return;
             }
+
+            int original = number;
+            int temp = number;
+            int d = 0;
+            int sumNum = 0;
+
+            while (temp > 0){
+                d++;
+                temp /= 10;
+            }
+
+            temp = number;
+
+            while (temp > 0)
+            {
+                int dig = temp % 10;
+                sumNum = sumNum + (int)Math.Pow(dig, d); ;
+                temp /= 10;
+            }
+
+            if (sumNum == original)
+                Console.WriteLine($"{original} is an Armstrong number");
+            else
+                Console.WriteLine($"{original} is not an Armstrong number");
         }
     }
 }
