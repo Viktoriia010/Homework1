@@ -45,38 +45,59 @@
             //    }
             //}
 
+            //Console.Write("Enter number: ");
+            //int number = int.Parse(Console.ReadLine());
+
+            //if (number < 0)
+            //{
+            //    Console.WriteLine("Error");
+            //    return;
+            //}
+
+            //int original = number;
+            //int temp = number;
+            //int d = 0;
+            //int sumNum = 0;
+
+            //while (temp > 0){
+            //    d++;
+            //    temp /= 10;
+            //}
+
+            //temp = number;
+
+            //while (temp > 0)
+            //{
+            //    int dig = temp % 10;
+            //    sumNum = sumNum + (int)Math.Pow(dig, d); ;
+            //    temp /= 10;
+            //}
+
+            //if (sumNum == original)
+            //    Console.WriteLine($"{original} is an Armstrong number");
+            //else
+            //    Console.WriteLine($"{original} is not an Armstrong number");
+
             Console.Write("Enter number: ");
-            int number = int.Parse(Console.ReadLine());
+            int number3 = int.Parse(Console.ReadLine());
 
-            if (number < 0)
+            int sum = 0;
+
+            for (int i = 1; i < number3; i++)
             {
-                Console.WriteLine("Error");
-                return;
+                if(number3 % i == 0){
+                    sum += i;
+                }
             }
 
-            int original = number;
-            int temp = number;
-            int d = 0;
-            int sumNum = 0;
-
-            while (temp > 0){
-                d++;
-                temp /= 10;
-            }
-
-            temp = number;
-
-            while (temp > 0)
+            if (number3 == sum)
             {
-                int dig = temp % 10;
-                sumNum = sumNum + (int)Math.Pow(dig, d); ;
-                temp /= 10;
+                Console.WriteLine("the number is perfect");
             }
-
-            if (sumNum == original)
-                Console.WriteLine($"{original} is an Armstrong number");
             else
-                Console.WriteLine($"{original} is not an Armstrong number");
+            {
+                Console.WriteLine("the number is not perfect");
+            }
         }
     }
 }
